@@ -1,4 +1,4 @@
-// Gondal Zenvora AI - secure AI server (runs free on Vercel).
+// Gondal Zenvora AI - secure AI server (runs free on Vercel). 
 const hits = new Map();
 
 module.exports = async function handler(req, res) {
