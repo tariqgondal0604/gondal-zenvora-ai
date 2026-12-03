@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Gondal Zenvora AI — Your Intelligent Digital Assistant. Urdu and English content, translation, captions and posters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232F63FF'/%3E%3Cstop offset='1' stop-color='%237B3CF2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='17' fill='url(%23g)'/%3E%3Cpath d='M20.5 21.5h22.5L21 42.5h22.5' fill='none' stroke='%23fff' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47.5' cy='16.5' r='3.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+<title>Gondal Zenvora AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#2A5BFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
+<style>
+/* Layout: brand sidebar + work area on desktop; top bar + bottom tab bar on phones. Logical properties flip everything for Urdu RTL. */
+:root{
+  --bg:#F5F6FD; --surface:#FFFFFF; --surface-2:#EEF0FC; --ink:#131838; --muted:#5A6290; --line:#DFE3F4;
+  --blue:#2A5BFF; --violet:#7A3CF0; --on-brand:#FFFFFF; --soft:#ECEFFF; --ok:#14945F; --warn:#B86E00; --err:#C9314A;
+  --grad:linear-gradient(135deg,var(--blue),var(--violet));
+  --shadow:0 1px 2px rgba(19,24,56,.06),0 8px 24px rgba(42,91,255,.08);
+  --font-display:"Sora","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting","Noto Naskh Arabic",serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A0D22; --surface:#13183A; --surface-2:#1A2050; --ink:#ECEEFF; --muted:#A3A9D3; --line:#272E5C;
+  --blue:#5B82FF; --violet:#9C6CFF; --soft:#1C2356; --ok:#3CCB8D; --warn:#F0A63A; --err:#FF6B83;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0D22; --surface:#13183A; --surface-2:#1A2050; --ink:#ECEEFF; --muted:#A3A9D3; --line:#272E5C;
+  --blue:#5B82FF; --violet:#9C6CFF; --soft:#1C2356; --ok:#3CCB8D; --warn:#F0A63A; --err:#FF6B83;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+:root[lang="ur"] body{font-family:var(--font-ur);font-size:16px;line-height:2.05}
+input,textarea,select,button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+:root[lang="ur"] h1,:root[lang="ur"] h2,:root[lang="ur"] h3{font-family:var(--font-ur);line-height:1.9;letter-spacing:0;font-weight:700}
+p{margin:0}
+.brand-name{font-family:var(--font-display)!important;font-weight:700;letter-spacing:-.01em;direction:ltr;unicode-bidi:isolate;line-height:1.2;white-space:nowrap}
+.brand-name b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px;border-radius:8px}
+.logo{display:block;flex:none}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 90% at 20% 10%,#3B66FF 0%,#4B3FE0 45%,#2A1478 100%);color:#fff;text-align:center;padding:24px;transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+.splash-inner{display:grid;gap:14px;justify-items:center}
+.splash-inner .logo{width:104px;height:104px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+.splash-inner .brand-name{font-size:clamp(26px,6vw,40px);color:#fff}
+.splash-inner .tag{opacity:.85;font-size:15px}
+.loader{width:160px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:10px}
+.loader i{display:block;height:100%;width:40%;background:#fff;border-radius:4px;animation:load 1.2s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+[dir="rtl"] .loader i{animation-name:loadr}
+@keyframes loadr{0%{transform:translateX(110%)}100%{transform:translateX(-280%)}}
+
+/* Login */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login-art{background:radial-gradient(120% 90% at 15% 0%,#3B66FF 0%,#4B3FE0 50%,#24106B 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-block:40px;padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px));position:relative;overflow:hidden}
+.login-art::after{content:"";position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.07)}
+[dir="rtl"] .login-art::after{inset:auto auto -160px -120px}
+.login-art .row{display:flex;align-items:center;gap:12px}
+.login-art .brand-name{color:#fff;font-size:20px}
+.login-art h1{font-size:clamp(30px,3.6vw,46px);max-width:14ch;color:#fff}
+.login-art ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;opacity:.92}
+.login-art li{display:flex;gap:10px;align-items:center}
+.login-art li::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;flex:none;opacity:.8}
+.login-panel{display:grid;place-items:center;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.login-card{width:100%;max-width:420px;display:grid;gap:18px}
+.login-card .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.login-card .mobile-brand{display:none;align-items:center;gap:10px}
+.login-card h2{font-size:26px}
+.sub{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);text-align:center}
+
+/* Form controls */
+.field{display:grid;gap:6px}
+.field label,.label{font-weight:600;font-size:14px}
+:root[lang="ur"] .field label,:root[lang="ur"] .label{font-size:15px}
+.input,select.input,textarea.input{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+:root[lang="ur"] .input{padding:6px 14px}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 15%,transparent)}
+textarea.input{resize:vertical;min-height:110px}
+.input[dir="ltr"]{text-align:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:600;cursor:pointer;transition:transform .08s,filter .15s,background .15s;min-height:46px;text-decoration:none}
+:root[lang="ur"] .btn{padding:6px 18px}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--grad);color:var(--on-brand);box-shadow:0 6px 18px color-mix(in srgb,var(--violet) 30%,transparent)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--soft);color:var(--blue)}
+.btn-ghost:hover{filter:brightness(.97)}
+.btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.btn svg{width:18px;height:18px}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* Language switcher */
+.lang-switch{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
+.lang-switch button{border:0;background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted);line-height:1.6;min-height:32px}
+.lang-switch button[data-lang="ur"]{font-family:var(--font-ur);font-size:14px;line-height:1.5;padding-block:0}
+.lang-switch button[data-lang="en"]{font-family:var(--font-body)}
+.lang-switch button.on{background:var(--surface);color:var(--blue);box-shadow:0 1px 3px rgba(19,24,56,.15)}
+.on-dark .lang-switch{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+
+/* App shell */
+#app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;padding:22px 14px;background:var(--surface);border-inline-end:1px solid var(--line)}
+.side .brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.side .brand .brand-name{font-size:16px}
+.side .brand small{display:block;color:var(--muted);font-size:11.5px;font-family:var(--font-body);font-weight:500;white-space:normal}
+:root[lang="ur"] .side .brand small{font-family:var(--font-ur);font-size:12px;line-height:1.8}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--muted);font-weight:600;text-align:start}
+:root[lang="ur"] .nav button{padding:4px 12px}
+.nav button svg{width:20px;height:20px;flex:none}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--soft);color:var(--blue)}
+.side-foot{margin-top:auto;display:grid;gap:10px}
+.mode-pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);width:fit-content}
+.mode-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.mode-pill.live{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+:root[lang="ur"] .mode-pill{font-size:13px;line-height:1.8;padding:2px 12px}
+
+.main{min-width:0;padding-block:18px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:22px}
+.topbar{display:flex;align-items:center;gap:12px}
+.topbar .mobile-brand{display:none;align-items:center;gap:8px}
+.topbar .mobile-brand .brand-name{font-size:16px}
+.spacer{flex:1}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--font-display);border:0;cursor:pointer;flex:none}
+
+.view{display:none;gap:20px}
+.view.active{display:grid;animation:fade .25s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.view-head{display:grid;gap:4px}
+.view-head h1{font-size:clamp(24px,3vw,30px)}
+
+/* Home */
+.hero{border-radius:20px;background:radial-gradient(140% 120% at 0% 0%,#3B66FF 0%,#5541E6 55%,#2D157F 100%);color:#fff;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:44px solid rgba(255,255,255,.07);inset-inline-end:-80px;top:-120px}
+.hero h1{font-size:clamp(24px,3.2vw,32px);color:#fff}
+.hero p{opacity:.88;margin-top:6px}
+.hero .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.hero .btn-white{background:#fff;color:#3A3FD8}
+.hero .btn-glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.hero .logo{width:96px;height:96px;position:relative;z-index:1;filter:drop-shadow(0 14px 30px rgba(0,0,0,.3))}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tool{display:grid;gap:10px;align-content:start;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.tool:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.tool .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
+.tool .ico svg{width:22px;height:22px}
+.tool h3{font-size:16.5px}
+.tool p{color:var(--muted);font-size:14px}
+.tip{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r);background:var(--surface-2);color:var(--muted);font-size:14px}
+.tip strong{color:var(--ink)}
+
+/* Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:16px;min-width:0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.out{position:relative;min-height:180px;background:var(--surface-2);border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:15px}
+:root[lang="ur"] .out{font-size:17px;line-height:2.2}
+.out.empty{color:var(--muted);display:grid;place-items:center;text-align:center}
+.out-actions{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:3px 10px}
+
+/* Chat */
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;height:calc(100vh - 230px);min-height:420px;padding:0;overflow:hidden}
+.msgs{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:min(82%,620px);padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+:root[lang="ur"] .msg{line-height:2.1;padding:6px 14px}
+.msg.ai{background:var(--surface-2);align-self:flex-start;border-end-start-radius:4px}
+.msg.me{background:var(--grad);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.typing{display:inline-flex;gap:4px;padding:6px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.composer{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.composer .input{min-height:46px}
+.suggest{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 4px}
+.suggest button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px;color:var(--muted)}
+.suggest button:hover{border-color:var(--blue);color:var(--blue)}
+
+/* Poster */
+.poster-preview{background:var(--surface-2);border-radius:12px;padding:14px;display:grid;place-items:center}
+.poster-preview img{width:100%;max-width:420px;aspect-ratio:4/5;border-radius:10px;box-shadow:var(--shadow);background:var(--line)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:46px;height:46px;border-radius:12px;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.swatch.on{border-color:var(--ink)}
+
+/* Settings */
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:6px}
+.set-row .txt{display:grid;gap:2px;min-width:0;flex:1 1 220px}
+.set-row .txt small{color:var(--muted);font-size:13px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 14px;cursor:pointer;font-weight:600;color:var(--muted);min-height:36px}
+:root[lang="ur"] .seg button{padding:2px 14px}
+.seg button.on{background:var(--surface);color:var(--blue);box-shadow:0 1px 3px rgba(19,24,56,.15)}
+.seg button[data-lang="ur"]{font-family:var(--font-ur)}
+.seg button[data-lang="en"]{font-family:var(--font-body)}
+.divider{height:1px;background:var(--line)}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.radio:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.radio input{margin-top:5px;accent-color:var(--blue)}
+.radio small{display:block;color:var(--muted);font-size:13px}
+.help{font-size:13px;color:var(--muted)}
+.help a{color:var(--blue)}
+.about{display:flex;gap:14px;align-items:center}
+
+/* Bottom nav (phones) */
+.bottomnav{display:none;position:fixed;inset:auto 0 0 0;z-index:20;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));justify-content:space-around}
+.bottomnav button{flex:1;display:grid;justify-items:center;gap:2px;border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;padding:4px 2px;cursor:pointer;border-radius:10px;min-width:0}
+:root[lang="ur"] .bottomnav button{font-size:12px;line-height:1.7;gap:0}
+.bottomnav button svg{width:22px;height:22px}
+.bottomnav button.on{color:var(--blue)}
+
+/* Toasts */
+#toasts{position:fixed;z-index:60;inset-inline:0;top:calc(14px + env(safe-area-inset-top,0px));display:grid;justify-items:center;gap:8px;pointer-events:none;padding-inline:16px}
+.toast{pointer-events:auto;max-width:440px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:500;font-size:14px;animation:tin .25s ease}
+.toast.err{background:var(--err);color:#fff}
+.toast.ok{background:var(--ok);color:#fff}
+:root[lang="ur"] .toast{font-size:15px;line-height:2}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  #app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .bottomnav{display:flex}
+  .topbar .mobile-brand{display:flex}
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .chat{height:calc(100vh - 250px)}
+}
+@media (max-width:760px){
+  #login{grid-template-columns:1fr}
+  .login-art{display:none}
+  .login-card .mobile-brand{display:flex}
+  .hero{padding:20px}
+  .hero .logo{display:none}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tool{padding:14px}
+  .tool p{font-size:13px}
+}
+@media (max-width:400px){.topbar .mobile-brand .brand-name{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<!-- Shared logo gradient -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F63FF"/><stop offset="1" stop-color="#7B3CF2"/></linearGradient>
+    <linearGradient id="zs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <symbol id="zlogo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="17" fill="url(#zg)"/>
+      <path d="M0 17A17 17 0 0 1 17 0h30a17 17 0 0 1 17 17v6C44 27 22 22 0 34z" fill="url(#zs)"/>
+      <circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.6"/>
+      <path d="M20.5 21.5h22.5L21 42.5h22.5" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="47.5" cy="16.5" r="3.6" fill="#fff"/>
+      <circle cx="16.5" cy="47.5" r="2.2" fill="#fff" fill-opacity=".75"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- SPLASH -->
+<div id="splash" role="status">
+  <div class="splash-inner">
+    <svg class="logo"><use href="#zlogo"/></svg>
+    <div class="brand-name">Gondal Zenvora AI</div>
+    <div class="tag" data-i="tagline">Your Intelligent Digital Assistant</div>
+    <div class="loader"><i></i></div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<section id="login" hidden>
+  <div class="login-art on-dark">
+    <div class="row">
+      <svg class="logo" width="44" height="44"><use href="#zlogo"/></svg>
+      <span class="brand-name">Gondal Zenvora AI</span>
+    </div>
+    <div>
+      <h1 data-i="loginHero">Create, translate and design in Urdu and English.</h1>
+      <ul>
+        <li data-i="feat1">Urdu Content Creator</li>
+        <li data-i="feat2">AI Assistant</li>
+        <li data-i="feat3">Urdu ⇄ English translation</li>
+        <li data-i="feat4">Captions and poster design</li>
+      </ul>
+    </div>
+    <div style="opacity:.75;font-size:14px" data-i="tagline">Your Intelligent Digital Assistant</div>
+  </div>
+  <div class="login-panel">
+    <form class="login-card" id="loginForm" novalidate>
+      <div class="top">
+        <div class="mobile-brand">
+          <svg class="logo" width="36" height="36"><use href="#zlogo"/></svg>
+          <span class="brand-name" style="font-size:16px">Gondal <b>Zenvora</b> AI</span>
+        </div>
+        <span class="spacer"></span>
+        <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="ur">اردو</button><button type="button" data-lang="en">English</button></div>
+      </div>
+      <div style="display:grid;gap:6px">
+        <h2 data-i="welcomeTitle">Welcome</h2>
+        <p class="sub" data-i="loginSub"></p>
+      </div>
+      <div class="field"><label for="inName" data-i="nameLabel"></label><input class="input" id="inName" autocomplete="name" data-ph="namePh"></div>
+      <div class="field"><label for="inEmail" data-i="emailLabel"></label><input class="input" id="inEmail" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="inPass" data-i="passLabel"></label><input class="input" id="inPass" type="password" dir="ltr" autocomplete="current-password" data-ph="passPh"></div>
+      <button class="btn btn-primary btn-block" type="submit" data-i="loginBtn"></button>
+      <button class="btn btn-ghost btn-block" type="button" id="guestBtn" data-i="guestBtn"></button>
+      <p class="note" data-i="demoNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <aside class="side">
+    <div class="brand">
+      <svg class="logo" width="40" height="40"><use href="#zlogo"/></svg>
+      <div style="min-width:0"><span class="brand-name">Gondal <b>Zenvora</b> AI</span><small data-i="tagline"></small></div>
+    </div>
+    <nav class="nav" id="sideNav"></nav>
+    <div class="side-foot"><span class="mode-pill" data-modepill></span></div>
+  </aside>
+
+  <main class="main">
+    <div class="wrap">
+      <header class="topbar">
+        <div class="mobile-brand"><svg class="logo" width="32" height="32"><use href="#zlogo"/></svg><span class="brand-name">Gondal <b>Zenvora</b> AI</span></div>
+        <span class="spacer"></span>
+        <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="ur">اردو</button><button type="button" data-lang="en">English</button></div>
+        <button class="avatar" id="avatarBtn" aria-label="Settings">G</button>
+      </header>
+
+      <!-- HOME -->
+      <section class="view" data-view="home">
+        <div class="hero">
+          <div style="position:relative;z-index:1;min-width:0">
+            <h1 id="helloText"></h1>
+            <p data-i="homeSub"></p>
+            <div class="hero-actions">
+              <button class="btn btn-white" data-go="assistant" data-i="startChat"></button>
+              <button class="btn btn-glass" data-go="creator" data-i="createPost"></button>
+            </div>
+          </div>
+          <svg class="logo"><use href="#zlogo"/></svg>
+        </div>
+        <div class="tools" id="toolGrid"></div>
+        <div class="tip"><span class="mode-pill" data-modepill></span><span id="tipText"></span></div>
+      </section>
+
+      <!-- ASSISTANT -->
+      <section class="view" data-view="assistant">
+        <div class="view-head"><h1 data-i="assistantTitle"></h1><p class="sub" data-i="assistantSub"></p></div>
+        <div class="panel chat">
+          <div class="msgs" id="msgs"></div>
+          <div>
+            <div class="suggest" id="suggest"></div>
+            <form class="composer" id="chatForm">
+              <input class="input" id="chatIn" data-ph="chatPh" autocomplete="off">
+              <button class="btn btn-primary" type="submit" data-i="send"></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREATOR -->
+      <section class="view" data-view="creator">
+        <div class="view-head"><h1 data-i="creatorTitle"></h1><p class="sub" data-i="creatorSub"></p></div>
+        <div class="grid-2">
+          <form class="panel" id="creatorForm">
+            <div class="field"><label for="crTopic" data-i="topicLabel"></label><input class="input" id="crTopic" data-ph="topicPh"></div>
+            <div class="row-fields">
+              <div class="field"><label for="crType" data-i="typeLabel"></label>
+                <select class="input" id="crType"><option value="fb" data-i="tFb"></option><option value="reel" data-i="tReel"></option><option value="yt" data-i="tYt"></option><option value="blog" data-i="tBlog"></option></select></div>
+              <div class="field"><label for="crTone" data-i="toneLabel"></label>
+                <select class="input" id="crTone"><option value="friendly" data-i="toFriendly"></option><option value="pro" data-i="toPro"></option><option value="motiv" data-i="toMotiv"></option><option value="fun" data-i="toFun"></option></select></div>
+            </div>
+            <div class="field"><span class="label" data-i="outLang"></span><div class="seg" data-outlang="creator"><button type="button" data-v="ur">اردو</button><button type="button" data-v="en">English</button></div></div>
+            <button class="btn btn-primary" type="submit" data-i="generate"></button>
+          </form>
+          <div class="panel">
+            <div class="out empty" id="crOut" data-i="outEmpty"></div>
+            <div class="out-actions"><button class="btn btn-line" data-copy="crOut" data-i="copy"></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSLATE -->
+      <section class="view" data-view="translate">
+        <div class="view-head"><h1 data-i="translateTitle"></h1><p class="sub" data-i="translateSub"></p></div>
+        <div class="panel">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <div class="seg" id="trDir"><button type="button" data-v="en-ur">English → اردو</button><button type="button" data-v="ur-en">اردو → English</button></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="trIn" data-i="srcLabel"></label><textarea class="input" id="trIn" data-ph="srcPh"></textarea></div>
+            <div class="field"><span class="label" data-i="resLabel"></span><div class="out empty" id="trOut" data-i="outEmpty"></div></div>
+          </div>
+          <div class="out-actions"><button class="btn btn-primary" id="trBtn" data-i="translateBtn"></button><button class="btn btn-line" data-copy="trOut" data-i="copy"></button></div>
+        </div>
+      </section>
+
+      <!-- CAPTIONS -->
+      <section class="view" data-view="captions">
+        <div class="view-head"><h1 data-i="captionsTitle"></h1><p class="sub" data-i="captionsSub"></p></div>
+        <div class="grid-2">
+          <form class="panel" id="capForm">
+            <div class="field"><label for="capTopic" data-i="capTopicLabel"></label><textarea class="input" id="capTopic" data-ph="capTopicPh" style="min-height:90px"></textarea></div>
+            <div class="field"><label for="capPlat" data-i="platformLabel"></label>
+              <select class="input" id="capPlat"><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option></select></div>
+            <div class="field"><span class="label" data-i="outLang"></span><div class="seg" data-outlang="captions"><button type="button" data-v="ur">اردو</button><button type="button" data-v="en">English</button></div></div>
+            <button class="btn btn-primary" type="submit" data-i="captionsBtn"></button>
+          </form>
+          <div class="panel">
+            <div class="out empty" id="capOut" data-i="outEmpty"></div>
+            <div class="out-actions"><button class="btn btn-line" data-copy="capOut" data-i="copy"></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POSTER -->
+      <section class="view" data-view="poster">
+        <div class="view-head"><h1 data-i="posterTitle"></h1><p class="sub" data-i="posterSub"></p></div>
+        <div class="grid-2">
+          <form class="panel" id="posterForm">
+            <div class="field"><label for="psHead" data-i="headLabel"></label><input class="input" id="psHead"></div>
+            <div class="field"><label for="psSub" data-i="subLabel"></label><input class="input" id="psSub"></div>
+            <div class="field"><label for="psContact" data-i="contactLabel"></label><input class="input" id="psContact" dir="auto" placeholder="www.example.com · 0300-0000000"></div>
+            <div class="field"><span class="label" data-i="templateLabel"></span><div class="swatches" id="swatches"></div></div>
+            <div class="out-actions"><button class="btn btn-primary" type="button" id="psDownload" data-i="downloadPoster"></button></div>
+            <p class="help" data-i="posterHelp"></p>
+          </form>
+          <div class="poster-preview"><img id="posterImg" alt="Poster preview"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" data-view="settings">
+        <div class="view-head"><h1 data-i="settingsTitle"></h1></div>
+        <div class="panel">
+          <div class="set-row"><div class="txt"><strong data-i="languageLabel"></strong><small data-i="languageHelp"></small></div>
+            <div class="seg" id="setLang"><button type="button" data-lang="ur">اردو</button><button type="button" data-lang="en">English</button></div></div>
+          <div class="divider"></div>
+          <div class="set-row"><div class="txt"><strong data-i="themeLabel"></strong></div>
+            <div class="seg" id="setTheme"><button type="button" data-v="system" data-i="themeSystem"></button><button type="button" data-v="light" data-i="themeLight"></button><button type="button" data-v="dark" data-i="themeDark"></button></div></div>
+        </div>
+        <form class="panel" id="aiForm">
+          <div class="txt"><strong data-i="aiLabel"></strong></div>
+          <label class="radio"><input type="radio" name="aimode" value="mock" id="aiMock"><span><span data-i="aiMock"></span><small data-i="aiMockHelp"></small></span></label>
+          <label class="radio"><input type="radio" name="aimode" value="gemini" id="aiGemini"><span><span data-i="aiReal"></span><small data-i="aiRealHelp"></small></span></label>
+          <div class="field"><label for="apiKey" data-i="apiKeyLabel"></label><input class="input" id="apiKey" type="password" dir="ltr" autocomplete="off" placeholder="AIza..."></div>
+          <div class="field"><label for="apiModel" data-i="modelLabel"></label><input class="input" id="apiModel" dir="ltr" autocomplete="off" placeholder="gemini-2.5-flash"></div>
+          <p class="help" data-i="apiKeyHelp"></p>
+          <div><button class="btn btn-primary" type="submit" data-i="saveBtn"></button></div>
+        </form>
+        <div class="panel">
+          <div class="set-row"><div class="txt"><strong data-i="accountLabel"></strong><small id="accInfo"></small></div>
+            <button class="btn btn-line" id="logoutBtn" data-i="logout"></button></div>
+          <div class="divider"></div>
+          <div class="about"><svg class="logo" width="48" height="48"><use href="#zlogo"/></svg>
+            <div><div class="brand-name">Gondal <b>Zenvora</b> AI</div><small class="sub" data-i="version"></small></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="bottomnav" id="bottomNav"></nav>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   GONDAL ZENVORA AI — Prototype v0.1
+   All text lives in TEXT below (English + Urdu).
+   AI answers: demo (mock) by default. Real AI = Settings → AI connection.
+   ========================================================= */
+
+const TEXT = {
+  en:{
+    tagline:"Your Intelligent Digital Assistant",
+    loginHero:"Create, translate and design in Urdu and English.",
+    feat1:"Urdu Content Creator", feat2:"AI Assistant", feat3:"Urdu ⇄ English translation", feat4:"Captions and poster design",
+    welcomeTitle:"Welcome to Gondal Zenvora AI",
+    loginSub:"Sign in to create content, translate, write captions and design posters.",
+    nameLabel:"Your name", namePh:"e.g. Ali Gondal", emailLabel:"Email", passLabel:"Password", passPh:"At least 6 characters",
+    loginBtn:"Sign in", guestBtn:"Continue as guest", demoNote:"Prototype: your account is saved only on this device.",
+    navHome:"Home", navAssistant:"Assistant", navCreator:"Creator", navTranslate:"Translate", navCaptions:"Captions", navPoster:"Poster", navSettings:"Settings",
+    hello:"Hello, {name}", guest:"Guest", homeSub:"What would you like to create today?",
+    startChat:"Ask the assistant", createPost:"Create a post",
+    assistantDesc:"Ask anything and get instant answers", creatorDesc:"Posts, reel scripts and articles", translateDesc:"Urdu ⇄ English in one tap",
+    captionsDesc:"Social captions with hashtags", posterDesc:"Ready-to-share poster designs", settingsDesc:"Language, theme and AI connection",
+    tipText:"Write in Urdu or English. Zenvora answers in {lang}.", langNameEn:"English", langNameUr:"Urdu",
+    modeMock:"Demo mode", modeLive:"Real AI connected",
+    assistantTitle:"AI Assistant", assistantSub:"Ask in Urdu or English. Answers come in your selected app language.",
+    chatPh:"Type your question…", send:"Send",
+    chatWelcome:"Hello! I'm your Gondal Zenvora AI assistant. How can I help you today?",
+    sug1:"Give me 5 business ideas", sug2:"How can I study better?", sug3:"Write a good morning message",
+    creatorTitle:"Urdu Content Creator", creatorSub:"Write posts, reel scripts, YouTube scripts and articles in seconds.",
+    topicLabel:"Topic", topicPh:"e.g. Benefits of reading books", typeLabel:"Content type", toneLabel:"Tone",
+    tFb:"Facebook post", tReel:"Reel script", tYt:"YouTube script", tBlog:"Blog article",
+    toFriendly:"Friendly", toPro:"Professional", toMotiv:"Motivational", toFun:"Funny",
+    outLang:"Output language", generate:"Generate", copy:"Copy", outEmpty:"Your result will appear here.",
+    translateTitle:"Translation", translateSub:"Translate between Urdu and English.", srcLabel:"Your text", srcPh:"Type text to translate…",
+    resLabel:"Translation", translateBtn:"Translate",
+    captionsTitle:"Captions", captionsSub:"Get three ready captions with hashtags for your post.",
+    capTopicLabel:"What is your post about?", capTopicPh:"e.g. My new online tuition classes", platformLabel:"Platform", captionsBtn:"Write captions",
+    posterTitle:"Poster Design", posterSub:"Type your text, pick a style, and download a 1080×1350 poster.",
+    headLabel:"Headline", subLabel:"Second line", contactLabel:"Contact line (optional)", templateLabel:"Style", downloadPoster:"Download poster",
+    posterHelp:"On a phone you can also press and hold the poster image to save it.",
+    posterHeadDefault:"Admissions Open", posterSubDefault:"Learn smarter with Gondal Zenvora AI",
+    settingsTitle:"Settings", languageLabel:"App language", languageHelp:"Urdu uses a right-to-left layout.",
+    themeLabel:"Appearance", themeSystem:"Auto", themeLight:"Light", themeDark:"Dark",
+    aiLabel:"AI connection", aiMock:"Demo mode", aiMockHelp:"Sample answers. Free, no setup needed.",
+    aiReal:"Real AI (Google Gemini)", aiRealHelp:"Real answers using your free Google AI Studio key.",
+    apiKeyLabel:"Gemini API key", modelLabel:"Model name",
+    apiKeyHelp:"Your key is saved only on this device. Get a free key at aistudio.google.com → Get API key.",
+    saveBtn:"Save", accountLabel:"Account", logout:"Sign out", version:"Version 0.1 · Prototype",
+    tLangChanged:"Language changed to English", tSaved:"Settings saved", tCopied:"Copied", tCopyFail:"Select the text and copy it manually.",
+    tNeedTopic:"Please enter a topic first.", tNeedText:"Please type some text first.",
+    tLoginErr:"Enter your name, a valid email and a password of 6+ characters.", tWelcome:"Welcome, {name}!",
+    tAiErr:"Real AI did not answer. Check your key in Settings. Showing a demo answer.", tNeedKey:"Paste your API key to use Real AI.",
+    tPoster:"Poster downloaded", tPosterFail:"Download is blocked here. Press and hold the poster to save it.", tLoggedOut:"Signed out",
+    demoTag:"(Demo answer — connect Real AI in Settings for full answers)"
+  },
+  ur:{
+    tagline:"آپ کا ذہین ڈیجیٹل معاون",
+    loginHero:"اردو اور انگریزی میں لکھیں، ترجمہ کریں اور ڈیزائن بنائیں۔",
+    feat1:"اردو کانٹینٹ کریئیٹر", feat2:"اے آئی معاون", feat3:"اردو ⇄ انگریزی ترجمہ", feat4:"کیپشن اور پوسٹر ڈیزائن",
+    welcomeTitle:"خوش آمدید",
+    loginSub:"مواد بنانے، ترجمہ کرنے، کیپشن لکھنے اور پوسٹر ڈیزائن کرنے کے لیے سائن اِن کریں۔",
+    nameLabel:"آپ کا نام", namePh:"مثلاً علی گوندل", emailLabel:"ای میل", passLabel:"پاس ورڈ", passPh:"کم از کم 6 حروف",
+    loginBtn:"سائن اِن کریں", guestBtn:"بطور مہمان جاری رکھیں", demoNote:"پروٹوٹائپ: آپ کا اکاؤنٹ صرف اسی ڈیوائس پر محفوظ ہوتا ہے۔",
+    navHome:"ہوم", navAssistant:"معاون", navCreator:"مواد", navTranslate:"ترجمہ", navCaptions:"کیپشن", navPoster:"پوسٹر", navSettings:"ترتیبات",
+    hello:"السلام علیکم، {name}", guest:"مہمان", homeSub:"آج آپ کیا بنانا چاہیں گے؟",
+    startChat:"معاون سے پوچھیں", createPost:"پوسٹ بنائیں",
+    assistantDesc:"کچھ بھی پوچھیں، فوری جواب پائیں", creatorDesc:"پوسٹس، ریل اسکرپٹ اور مضامین", translateDesc:"ایک کلک میں اردو ⇄ انگریزی",
+    captionsDesc:"ہیش ٹیگز کے ساتھ سوشل کیپشن", posterDesc:"شیئر کے لیے تیار پوسٹر", settingsDesc:"زبان، تھیم اور اے آئی کنکشن",
+    tipText:"اردو یا انگریزی میں لکھیں، جواب {lang} میں ملے گا۔", langNameEn:"انگریزی", langNameUr:"اردو",
+    modeMock:"ڈیمو موڈ", modeLive:"اصل اے آئی منسلک ہے",
+    assistantTitle:"اے آئی معاون", assistantSub:"اردو یا انگریزی میں پوچھیں۔ جواب آپ کی منتخب زبان میں آئے گا۔",
+    chatPh:"اپنا سوال لکھیں…", send:"بھیجیں",
+    chatWelcome:"السلام علیکم! میں آپ کا Gondal Zenvora AI معاون ہوں۔ آج میں آپ کی کیا مدد کر سکتا ہوں؟",
+    sug1:"کاروبار کے 5 آئیڈیاز بتائیں", sug2:"میں بہتر پڑھائی کیسے کروں؟", sug3:"صبح بخیر کا پیغام لکھیں",
+    creatorTitle:"اردو کانٹینٹ کریئیٹر", creatorSub:"پوسٹ، ریل اسکرپٹ، یوٹیوب اسکرپٹ اور مضامین سیکنڈوں میں لکھیں۔",
+    topicLabel:"موضوع", topicPh:"مثلاً کتابیں پڑھنے کے فائدے", typeLabel:"مواد کی قسم", toneLabel:"انداز",
+    tFb:"فیس بک پوسٹ", tReel:"ریل اسکرپٹ", tYt:"یوٹیوب اسکرپٹ", tBlog:"بلاگ مضمون",
+    toFriendly:"دوستانہ", toPro:"پیشہ ورانہ", toMotiv:"حوصلہ افزا", toFun:"مزاحیہ",
+    outLang:"جواب کی زبان", generate:"تیار کریں", copy:"کاپی کریں", outEmpty:"آپ کا نتیجہ یہاں نظر آئے گا۔",
+    translateTitle:"ترجمہ", translateSub:"اردو اور انگریزی کے درمیان ترجمہ کریں۔", srcLabel:"آپ کا متن", srcPh:"ترجمے کے لیے متن لکھیں…",
+    resLabel:"ترجمہ", translateBtn:"ترجمہ کریں",
+    captionsTitle:"کیپشن", captionsSub:"اپنی پوسٹ کے لیے ہیش ٹیگز کے ساتھ تین تیار کیپشن حاصل کریں۔",
+    capTopicLabel:"آپ کی پوسٹ کس بارے میں ہے؟", capTopicPh:"مثلاً میری نئی آن لائن ٹیوشن کلاسز", platformLabel:"پلیٹ فارم", captionsBtn:"کیپشن لکھیں",
+    posterTitle:"پوسٹر ڈیزائن", posterSub:"اپنا متن لکھیں، انداز چنیں اور 1080×1350 کا پوسٹر ڈاؤن لوڈ کریں۔",
+    headLabel:"سرخی", subLabel:"دوسری سطر", contactLabel:"رابطہ (اختیاری)", templateLabel:"انداز", downloadPoster:"پوسٹر ڈاؤن لوڈ کریں",
+    posterHelp:"موبائل پر آپ پوسٹر کی تصویر کو دبا کر رکھیں اور محفوظ کر لیں۔",
+    posterHeadDefault:"داخلے جاری ہیں", posterSubDefault:"Gondal Zenvora AI کے ساتھ سمارٹ تعلیم",
+    settingsTitle:"ترتیبات", languageLabel:"ایپ کی زبان", languageHelp:"انگریزی بائیں سے دائیں ترتیب استعمال کرتی ہے۔",
+    themeLabel:"ظاہری انداز", themeSystem:"خودکار", themeLight:"روشن", themeDark:"تاریک",
+    aiLabel:"اے آئی کنکشن", aiMock:"ڈیمو موڈ", aiMockHelp:"نمونے کے جوابات۔ مفت، کوئی سیٹ اپ نہیں۔",
+    aiReal:"اصل اے آئی (Google Gemini)", aiRealHelp:"آپ کی مفت Google AI Studio کی سے اصل جوابات۔",
+    apiKeyLabel:"Gemini API کی", modelLabel:"ماڈل کا نام",
+    apiKeyHelp:"آپ کی کی صرف اسی ڈیوائس پر محفوظ ہوتی ہے۔ مفت کی کے لیے aistudio.google.com پر جائیں اور Get API key دبائیں۔",
+    saveBtn:"محفوظ کریں", accountLabel:"اکاؤنٹ", logout:"سائن آؤٹ", version:"ورژن 0.1 · پروٹوٹائپ",
+    tLangChanged:"زبان اردو کر دی گئی ہے", tSaved:"ترتیبات محفوظ ہو گئیں", tCopied:"کاپی ہو گیا", tCopyFail:"متن منتخب کر کے خود کاپی کریں۔",
+    tNeedTopic:"براہِ کرم پہلے موضوع لکھیں۔", tNeedText:"براہِ کرم پہلے کچھ متن لکھیں۔",
+    tLoginErr:"اپنا نام، درست ای میل اور کم از کم 6 حروف کا پاس ورڈ لکھیں۔", tWelcome:"خوش آمدید، {name}!",
+    tAiErr:"اصل اے آئی نے جواب نہیں دیا۔ ترتیبات میں اپنی کی چیک کریں۔ ڈیمو جواب دکھایا جا رہا ہے۔", tNeedKey:"اصل اے آئی کے لیے اپنی API کی لکھیں۔",
+    tPoster:"پوسٹر ڈاؤن لوڈ ہو گیا", tPosterFail:"یہاں ڈاؤن لوڈ بند ہے۔ پوسٹر کو دبا کر رکھیں اور محفوظ کریں۔", tLoggedOut:"آپ سائن آؤٹ ہو گئے",
+    demoTag:"(ڈیمو جواب — مکمل جوابات کے لیے ترتیبات میں اصل اے آئی جوڑیں)"
+  }
+};
+
+/* ---------- Saved settings (this device only) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("gz_"+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("gz_"+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem("gz_"+k); }catch(e){} }
+};
+
+const state = {
+  lang: store.get("lang", "ur"),
+  theme: store.get("theme", "system"),
+  user: store.get("user", null),
+  ai: store.get("ai", { mode:"mock", key:"", model:"gemini-2.5-flash" }),
+  view: "home",
+  outLang: { creator:null, captions:null },
+  trDir: null,
+  poster: "royal",
+  chat: []
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const t = (k, vars) => { let s = (TEXT[state.lang] && TEXT[state.lang][k]) ?? TEXT.en[k] ?? k; if(vars) for(const v in vars) s = s.replaceAll("{"+v+"}", vars[v]); return s; };
+const tl = (lang, k, vars) => { let s = TEXT[lang][k]; if(vars) for(const v in vars) s = s.replaceAll("{"+v+"}", vars[v]); return s; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  assistant:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+  creator:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  translate:'<path d="M4 5h9M8.5 3v2M6 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8M13 21l4-9 4 9M14.5 18h5"/>',
+  captions:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M14 11h3M7 15h7"/>',
+  poster:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
+};
+const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const NAV_ALL = ["home","assistant","creator","translate","captions","poster","settings"];
+const NAV_MOBILE = ["home","assistant","creator","poster","settings"];
+const navKey = v => "nav"+v[0].toUpperCase()+v.slice(1);
+
+/* ---------- Toasts ---------- */
+function toast(msg, kind){
+  const el = document.createElement("div");
+  el.className = "toast" + (kind ? " "+kind : "");
+  el.textContent = msg;
+  $("#toasts").appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+/* ---------- Language ---------- */
+function applyLang(){
+  const L = state.lang, root = document.documentElement;
+  root.lang = L; root.dir = L === "ur" ? "rtl" : "ltr";
+  $$("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+  $$("[data-ph]").forEach(el => el.placeholder = t(el.dataset.ph));
+  $$(".lang-switch button, #setLang button").forEach(b => b.classList.toggle("on", b.dataset.lang === L));
+  renderNav(); renderTools(); renderGreeting(); renderMode(); renderSuggest();
+  ["creator","captions"].forEach(k => { if(!state.outLang[k]) setOutLang(k, L, true); });
+  if(!state.trDir) setTrDir(L === "ur" ? "ur-en" : "en-ur");
+  const h = $("#psHead"), s = $("#psSub");
+  if(!h.dataset.touched) h.value = t("posterHeadDefault");
+  if(!s.dataset.touched) s.value = t("posterSubDefault");
+  drawPoster();
+  if(state.chat.length === 1 && state.chat[0].auto){ state.chat[0].text = t("chatWelcome"); renderChat(); }
+}
+function setLang(L, announce){
+  if(L === state.lang) return;
+  state.lang = L; store.set("lang", L);
+  state.outLang = { creator:null, captions:null }; state.trDir = null;
+  applyLang();
+  if(announce) toast(t("tLangChanged"), "ok");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".lang-switch button, #setLang button");
+  if(b) setLang(b.dataset.lang, true);
+});
+
+/* ---------- Theme ---------- */
+function applyTheme(){
+  const r = document.documentElement;
+  if(state.theme === "system") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", state.theme);
+  $$("#setTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === state.theme));
+}
+$("#setTheme").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  state.theme = b.dataset.v; store.set("theme", state.theme); applyTheme(); toast(t("tSaved"), "ok");
+});
+
+/* ---------- Navigation ---------- */
+function renderNav(){
+  $("#sideNav").innerHTML = NAV_ALL.map(v => `<button data-go="${v}" class="${state.view===v?"on":""}">${icon(v)}<span>${t(navKey(v))}</span></button>`).join("");
+  $("#bottomNav").innerHTML = NAV_MOBILE.map(v => `<button data-go="${v}" class="${state.view===v?"on":""}">${icon(v)}<span>${t(navKey(v))}</span></button>`).join("");
+}
+function renderTools(){
+  const tools = ["assistant","creator","translate","captions","poster","settings"];
+  $("#toolGrid").innerHTML = tools.map(v => `<button class="tool" data-go="${v}"><span class="ico">${icon(v)}</span><h3>${t(v==="creator"?"creatorTitle":v==="assistant"?"assistantTitle":v+"Title")}</h3><p>${t(v+"Desc")}</p></button>`).join("");
+}
+function go(view){
+  state.view = view;
+  $$(".view").forEach(s => s.classList.toggle("active", s.dataset.view === view));
+  $$("[data-go]").forEach(b => { if(b.closest(".nav,.bottomnav")) b.classList.toggle("on", b.dataset.go === view); });
+  window.scrollTo(0, 0);
+  if(view === "assistant") setTimeout(() => $("#chatIn").focus({preventScroll:true}), 50);
+  if(view === "poster") drawPoster();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+$("#avatarBtn").addEventListener("click", () => go("settings"));
+
+function renderGreeting(){
+  const name = state.user && state.user.name ? state.user.name : t("guest");
+  $("#helloText").textContent = t("hello", { name });
+  $("#avatarBtn").textContent = (name.trim()[0] || "G").toUpperCase();
+  $("#tipText").textContent = t("tipText", { lang: t(state.lang === "ur" ? "langNameUr" : "langNameEn") });
+  $("#accInfo").textContent = state.user ? (state.user.name + (state.user.email ? " · " + state.user.email : "")) : t("guest");
+}
+function renderMode(){
+  const live = state.ai.mode === "gemini" && state.ai.key;
+  $$("[data-modepill]").forEach(p => { p.textContent = t(live ? "modeLive" : "modeMock"); p.classList.toggle("live", !!live); });
+}
+
+/* ---------- Output language selectors ---------- */
+function setOutLang(k, v, silent){
+  state.outLang[k] = v;
+  $$(`[data-outlang="${k}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v === v));
+}
+$$("[data-outlang]").forEach(seg => seg.addEventListener("click", e => { const b = e.target.closest("button"); if(b) setOutLang(seg.dataset.outlang, b.dataset.v); }));
+function setTrDir(v){ state.trDir = v; $$("#trDir button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
+$("#trDir").addEventListener("click", e => { const b = e.target.closest("button"); if(b) setTrDir(b.dataset.v); });
+
+/* ---------- Copy ---------- */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if(!b) return;
+  const el = document.getElementById(b.dataset.copy);
+  if(el.classList.contains("empty")) return;
+  try{ await navigator.clipboard.writeText(el.textContent); toast(t("tCopied"), "ok"); }
+  catch(err){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(t("tCopyFail")); }
+});
+function showOut(id, text){ const el = document.getElementById(id); el.classList.remove("empty"); el.textContent = text; }
+function showThinking(id){ const el = document.getElementById(id); el.classList.remove("empty"); el.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; }
+
+/* =========================================================
+   AI ENGINE
+   ask(task, data, lang) → text
+   1) If Real AI is on and a key is saved → Google Gemini
+   2) Otherwise (or on error) → demo answers below
+   ========================================================= */
+async function ask(task, data, lang){
+  const useReal = state.ai.mode === "gemini" && state.ai.key;
+  if(useReal){
+    try{ return await callGemini(buildPrompt(task, data, lang)); }
+    catch(err){ console.warn(err); toast(t("tAiErr"), "err"); }
+  }
+  await sleep(650 + Math.random()*500);
+  return MOCK[task](data, lang);
+}
+
+function buildPrompt(task, d, lang){
+  const L = lang === "ur" ? "Urdu (Urdu script, natural Pakistani Urdu)" : "English";
+  const base = `You are Gondal Zenvora AI, a helpful digital assistant. Always reply ONLY in ${L}, even if the user writes in another language. Keep formatting simple (plain text, short lines, no markdown symbols like ** or #, except hashtags).`;
+  if(task === "chat") return `${base}\n\nUser: ${d.q}`;
+  if(task === "creator"){
+    const types = { fb:"a Facebook post", reel:"a 30-45 second Reel script with hook, 3 points and call to action", yt:"a YouTube video script with intro, 3 sections and outro", blog:"a short blog article with title, intro, 3 headings and conclusion" };
+    const tones = { friendly:"friendly", pro:"professional", motiv:"motivational", fun:"light and funny" };
+    return `${base}\n\nWrite ${types[d.type]} about: "${d.topic}". Tone: ${tones[d.tone]}. Add 3-5 relevant hashtags at the end where suitable.`;
+  }
+  if(task === "translate"){
+    const target = d.dir === "en-ur" ? "Urdu (Urdu script)" : "English";
+    return `Translate the following text into ${target}. Reply with the translation only.\n\n${d.text}`;
+  }
+  if(task === "captions") return `${base}\n\nWrite 3 short, engaging ${d.platform} captions for a post about: "${d.topic}". Number them 1-3. Add fitting hashtags after each.`;
+  return d.q;
+}
+
+async function callGemini(prompt){
+  const model = (state.ai.model || "gemini-2.5-flash").trim();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const res = await fetch(url, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "x-goog-api-key": state.ai.key.trim() },
+    body: JSON.stringify({ contents:[{ role:"user", parts:[{ text: prompt }] }] })
+  });
+  if(!res.ok) throw new Error("Gemini error " + res.status);
+  const json = await res.json();
+  const text = json?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "";
+  if(!text) throw new Error("Empty answer");
+  return text.trim();
+}
+
+/* ---------- Demo (mock) answers ---------- */
+const tagOf = s => "#" + (s || "").replace(/[^\p{L}\p{N}]+/gu, "").slice(0, 28);
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const has = (q, words) => words.some(w => q.includes(w));
+
+const MOCK = {
+  chat({ q }, L){
+    const s = q.toLowerCase();
+    const demo = "\n\n" + tl(L, "demoTag");
+    if(has(s, ["hello","hi ","hey","salam","aoa","assalam","سلام","ہیلو"]) || s === "hi")
+      return L === "ur" ? "وعلیکم السلام! میں Gondal Zenvora AI ہوں۔ آپ مجھ سے پوسٹ لکھوانے، ترجمہ کرنے، کیپشن بنانے یا کسی بھی سوال میں مدد لے سکتے ہیں۔" + demo
+                        : "Hello! I'm Gondal Zenvora AI. I can help you write posts, translate, create captions, or answer any question." + demo;
+    if(has(s, ["business","karobar","کاروبار","idea","آئیڈیا"]))
+      return L === "ur" ? "یہ رہے کم بجٹ میں شروع ہونے والے 5 کاروباری آئیڈیاز:\n\n1. آن لائن ٹیوشن اور کوچنگ\n2. سوشل میڈیا مینجمنٹ چھوٹے دکانداروں کے لیے\n3. اردو کانٹینٹ رائٹنگ اور ترجمہ\n4. گرافک ڈیزائن اور پوسٹر سروس\n5. ہوم میڈ فوڈ کی آن لائن ڈیلیوری\n\nمشورہ: پہلے مفت ٹولز سے آغاز کریں اور پہلے 10 گاہکوں پر توجہ دیں۔" + demo
+                        : "Here are 5 business ideas you can start on a small budget:\n\n1. Online tuition and coaching\n2. Social media management for local shops\n3. Urdu content writing and translation\n4. Graphic design and poster service\n5. Home-made food delivery\n\nTip: Start with free tools and focus on your first 10 customers." + demo;
+    if(has(s, ["study","padh","parh","پڑھ","تعلیم","exam","امتحان","learn"]))
+      return L === "ur" ? "بہتر پڑھائی کے لیے یہ طریقے آزمائیں:\n\n• 25 منٹ پڑھیں، 5 منٹ وقفہ کریں۔\n• پڑھا ہوا اپنے الفاظ میں کسی کو سمجھائیں۔\n• روزانہ ایک ہی وقت پر پڑھنے کی عادت بنائیں۔\n• موبائل کو پڑھائی کے دوران دور رکھیں۔\n• ہر ہفتے پچھلا سبق دہرائیں۔" + demo
+                        : "Try these methods to study better:\n\n• Study for 25 minutes, then take a 5-minute break.\n• Explain what you learned to someone in your own words.\n• Study at the same time every day.\n• Keep your phone away while studying.\n• Revise last week's lessons every weekend." + demo;
+    if(has(s, ["morning","subah","صبح","message","پیغام"]))
+      return L === "ur" ? "صبح بخیر! 🌸\nاللہ آپ کا آج کا دن خوشیوں، کامیابیوں اور آسانیوں سے بھر دے۔ مسکراتے رہیں اور آگے بڑھتے رہیں!" + demo
+                        : "Good morning! 🌸\nMay your day be full of happiness, success and ease. Keep smiling and keep moving forward!" + demo;
+    return L === "ur"
+      ? `آپ کا سوال: “${q}”\n\nاچھا سوال ہے! مختصر جواب یہ ہے:\n\n• پہلے اپنا مقصد واضح کریں۔\n• کام کو چھوٹے اور آسان قدموں میں تقسیم کریں۔\n• ہر ہفتے اپنی پیش رفت کا جائزہ لیں۔\n\nمزید تفصیل چاہیے تو بتائیں۔` + demo
+      : `You asked: “${q}”\n\nGood question! Here is a short answer:\n\n• First, make your goal clear.\n• Break the work into small, easy steps.\n• Review your progress every week.\n\nTell me if you want more detail.` + demo;
+  },
+
+  creator({ topic, type, tone }, L){
+    const tag = tagOf(topic), demo = "\n\n" + tl(L, "demoTag");
+    const openEn = { friendly:"Let's talk about something useful today!", pro:"Here is an important insight for you.", motiv:"Today is the perfect day to start!", fun:"Warning: this post may make you smarter 😄" };
+    const openUr = { friendly:"آج ایک مفید بات کرتے ہیں!", pro:"آپ کے لیے ایک اہم معلومات۔", motiv:"آغاز کے لیے آج سے بہتر دن کوئی نہیں!", fun:"خبردار: یہ پوسٹ آپ کو مزید سمجھدار بنا سکتی ہے 😄" };
+    if(L === "ur"){
+      const o = openUr[tone];
+      if(type === "fb") return `✨ ${topic}\n\n${o}\n\nکیا آپ نے کبھی سوچا کہ ${topic} آپ کی روزمرہ زندگی کیسے بدل سکتا ہے؟ یہ رہے 3 اہم نکات:\n\n1️⃣ یہ وقت بچاتا ہے اور اصل کام پر توجہ بڑھاتا ہے۔\n2️⃣ یہ قدم بہ قدم اچھی عادتیں بناتا ہے۔\n3️⃣ یہ ترقی کے نئے مواقع کھولتا ہے۔\n\n💬 آپ کی کیا رائے ہے؟ کمنٹ میں ضرور بتائیں!\n\n#GondalZenvoraAI ${tag} #اردو` + demo;
+      if(type === "reel") return `🎬 ریل اسکرپٹ: ${topic}\n\n[0 تا 3 سیکنڈ — ہُک]\n"${o} کیا آپ ${topic} کا یہ راز جانتے ہیں؟"\n\n[3 تا 15 سیکنڈ — نکتہ 1]\nسب سے پہلے: چھوٹے قدم سے آغاز کریں۔\n\n[15 تا 25 سیکنڈ — نکتہ 2]\nدوسرا: روزانہ تھوڑا وقت دیں۔\n\n[25 تا 35 سیکنڈ — نکتہ 3]\nتیسرا: اپنی پیش رفت دوسروں سے شیئر کریں۔\n\n[آخری 5 سیکنڈ — کال ٹو ایکشن]\n"مزید ایسی ویڈیوز کے لیے فالو کریں اور شیئر کریں!"\n\n#GondalZenvoraAI ${tag} #reels` + demo;
+      if(type === "yt") return `📺 یوٹیوب اسکرپٹ: ${topic}\n\nتعارف:\nالسلام علیکم دوستو! ${o} آج ہم بات کریں گے ${topic} کے بارے میں۔ ویڈیو آخر تک ضرور دیکھیں۔\n\nحصہ 1 — ${topic} کیا ہے؟\nآسان الفاظ میں بنیادی بات سمجھائیں۔\n\nحصہ 2 — اس کے فائدے\nتین عملی فائدے مثالوں کے ساتھ بتائیں۔\n\nحصہ 3 — آج سے کیسے شروع کریں\nتین آسان قدم بتائیں۔\n\nاختتام:\nاگر ویڈیو پسند آئی تو لائیک کریں، چینل سبسکرائب کریں اور کمنٹ میں اپنا سوال لکھیں۔` + demo;
+      return `📝 ${topic}: مکمل رہنمائی\n\nتعارف\n${o} اس مضمون میں ہم ${topic} کو آسان انداز میں سمجھیں گے۔\n\n1. ${topic} کی اہمیت\nآج کے دور میں یہ پہلے سے زیادہ ضروری ہو گیا ہے۔\n\n2. اہم فوائد\nوقت کی بچت، بہتر نتائج اور نئی مہارتیں۔\n\n3. عملی مشورے\nچھوٹے قدم، باقاعدگی اور مسلسل سیکھنا۔\n\nنتیجہ\n${topic} پر آج ہی عمل شروع کریں، نتائج آپ کو خود نظر آئیں گے۔` + demo;
+    }
+    const o = openEn[tone], T = cap(topic);
+    if(type === "fb") return `✨ ${T}\n\n${o}\n\nHave you ever thought about how ${topic} can change your daily life? Here are 3 key points:\n\n1️⃣ It saves time and helps you focus on what matters.\n2️⃣ It builds better habits step by step.\n3️⃣ It opens new opportunities for growth.\n\n💬 What do you think? Share your thoughts in the comments!\n\n#GondalZenvoraAI ${tag}` + demo;
+    if(type === "reel") return `🎬 Reel script: ${T}\n\n[0–3s — Hook]\n"${o} Do you know this secret about ${topic}?"\n\n[3–15s — Point 1]\nFirst: start with one small step.\n\n[15–25s — Point 2]\nSecond: give it a little time every day.\n\n[25–35s — Point 3]\nThird: share your progress with others.\n\n[Last 5s — Call to action]\n"Follow for more videos like this and share it with a friend!"\n\n#GondalZenvoraAI ${tag} #reels` + demo;
+    if(type === "yt") return `📺 YouTube script: ${T}\n\nIntro:\nHi everyone! ${o} Today we're talking about ${topic}. Watch till the end.\n\nPart 1 — What is ${topic}?\nExplain the basic idea in simple words.\n\nPart 2 — The benefits\nShare three practical benefits with examples.\n\nPart 3 — How to start today\nGive three easy steps.\n\nOutro:\nIf you liked this video, hit like, subscribe, and leave your question in the comments.` + demo;
+    return `📝 ${T}: A Complete Guide\n\nIntroduction\n${o} In this article, we'll explain ${topic} in simple words.\n\n1. Why ${topic} matters\nIt's more important today than ever before.\n\n2. Key benefits\nTime saved, better results and new skills.\n\n3. Practical tips\nSmall steps, consistency and continuous learning.\n\nConclusion\nStart with ${topic} today and you'll see the results yourself.` + demo;
+  },
+
+  translate({ text, dir }, L){
+    const enUr = DICT, urEn = DICT.filter(p => p[1]).map(p => [p[1], p[0]]);
+    let out = text, pairs = (dir === "en-ur" ? enUr : urEn).slice().sort((a,b) => b[0].length - a[0].length);
+    if(dir === "en-ur"){
+      out = out.toLowerCase();
+      for(const [a,b] of pairs) out = out.replace(new RegExp("\\b" + a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "\\b", "g"), b);
+      out = out.replace(/\s{2,}/g, " ").replace(/\?/g, "؟").replace(/\./g, "۔").trim();
+    } else {
+      for(const [a,b] of pairs) out = out.split(a).join(b);
+      out = out.replace(/؟/g, "?").replace(/۔/g, ".").trim();
+      out = cap(out);
+    }
+    return out + "\n\n" + tl(L, "demoTag");
+  },
+
+  captions({ topic, platform }, L){
+    const tag = tagOf(topic);
+    const extra = { facebook:"#facebook #fbreels", instagram:"#instagram #explore #reels", tiktok:"#fyp #foryou #tiktok", youtube:"#shorts #youtube" }[platform];
+    const demo = "\n\n" + tl(L, "demoTag");
+    if(L === "ur") return `1. ${topic} — آسان الفاظ میں! اسے محفوظ کر لیں ✨\n#GondalZenvoraAI ${tag} ${extra}\n\n2. روزانہ کے چھوٹے قدم بڑی کامیابی لاتے ہیں۔ آج ہی ${topic} سے آغاز کریں 💡\n${tag} #اردو ${extra}\n\n3. کون کون ${topic} میں دلچسپی رکھتا ہے؟ اپنے دوست کو ٹیگ کریں 👇\n${tag} #پاکستان ${extra}` + demo;
+    return `1. ${cap(topic)}, made simple! Save this for later ✨\n#GondalZenvoraAI ${tag} ${extra}\n\n2. Small steps every day lead to big results. Start with ${topic} today 💡\n${tag} #motivation ${extra}\n\n3. Who else is into ${topic}? Tag a friend who needs to see this 👇\n${tag} #pakistan ${extra}` + demo;
+  }
+};
+
+const DICT = [
+  ["assalam o alaikum","السلام علیکم"],["good morning","صبح بخیر"],["good night","شب بخیر"],["thank you","شکریہ"],["how are you","آپ کیسے ہیں"],
+  ["i am fine","میں ٹھیک ہوں"],["what is your name","آپ کا نام کیا ہے"],["my name is","میرا نام ہے"],["see you","پھر ملیں گے"],["well done","شاباش"],
+  ["hello","ہیلو"],["welcome","خوش آمدید"],["please","براہِ کرم"],["thanks","شکریہ"],["sorry","معذرت"],["yes","جی ہاں"],["no","نہیں"],
+  ["friend","دوست"],["family","خاندان"],["mother","ماں"],["father","والد"],["school","اسکول"],["student","طالب علم"],["students","طلبہ"],["teacher","استاد"],
+  ["education","تعلیم"],["business","کاروبار"],["money","پیسہ"],["work","کام"],["today","آج"],["love","محبت"],["book","کتاب"],["books","کتابیں"],
+  ["water","پانی"],["food","کھانا"],["home","گھر"],["city","شہر"],["country","ملک"],["pakistan","پاکستان"],["beautiful","خوبصورت"],["good","اچھا"],
+  ["new","نیا"],["time","وقت"],["life","زندگی"],["success","کامیابی"],["dream","خواب"],["happy","خوش"],["very","بہت"],["mobile","موبائل"],
+  ["computer","کمپیوٹر"],["digital","ڈیجیٹل"],["assistant","معاون"],["intelligent","ذہین"],["learn","سیکھیں"],["online","آن لائن"],["class","کلاس"],
+  ["and","اور"],["is","ہے"],["are","ہیں"],["you","آپ"],["we","ہم"],["my","میرا"],["your","آپ کا"],["this","یہ"],["the",""],["a",""]
+];
+
+/* ---------- Assistant (chat) ---------- */
+function renderChat(){
+  $("#msgs").innerHTML = "";
+  state.chat.forEach(m => {
+    const d = document.createElement("div");
+    d.className = "msg " + (m.me ? "me" : "ai");
+    d.setAttribute("dir", "auto");
+    if(m.typing) d.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; else d.textContent = m.text;
+    $("#msgs").appendChild(d);
+  });
+  $("#msgs").scrollTop = $("#msgs").scrollHeight;
+}
+function renderSuggest(){
+  $("#suggest").innerHTML = ["sug1","sug2","sug3"].map(k => `<button type="button">${t(k)}</button>`).join("");
+}
+$("#suggest").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ $("#chatIn").value = b.textContent; $("#chatForm").requestSubmit(); } });
+$("#chatForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = $("#chatIn").value.trim();
+  if(!q){ toast(t("tNeedText")); return; }
+  $("#chatIn").value = "";
+  state.chat.push({ me:true, text:q });
+  const pending = { typing:true }; state.chat.push(pending); renderChat();
+  const answer = await ask("chat", { q }, state.lang);
+  pending.typing = false; pending.text = answer; renderChat();
+});
+
+/* ---------- Creator ---------- */
+$("#creatorForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const topic = $("#crTopic").value.trim();
+  if(!topic){ toast(t("tNeedTopic")); $("#crTopic").focus(); return; }
+  const btn = e.submitter; btn.disabled = true; showThinking("crOut");
+  showOut("crOut", await ask("creator", { topic, type:$("#crType").value, tone:$("#crTone").value }, state.outLang.creator));
+  btn.disabled = false;
+});
+
+/* ---------- Translate ---------- */
+$("#trBtn").addEventListener("click", async e => {
+  const text = $("#trIn").value.trim();
+  if(!text){ toast(t("tNeedText")); $("#trIn").focus(); return; }
+  e.currentTarget.disabled = true; showThinking("trOut");
+  const out = await ask("translate", { text, dir:state.trDir }, state.lang);
+  const el = $("#trOut"); el.setAttribute("dir", state.trDir === "en-ur" ? "rtl" : "ltr");
+  showOut("trOut", out); $("#trBtn").disabled = false;
+});
+
+/* ---------- Captions ---------- */
+$("#capForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const topic = $("#capTopic").value.trim();
+  if(!topic){ toast(t("tNeedTopic")); $("#capTopic").focus(); return; }
+  const btn = e.submitter; btn.disabled = true; showThinking("capOut");
+  showOut("capOut", await ask("captions", { topic, platform:$("#capPlat").value }, state.outLang.captions));
+  btn.disabled = false;
+});
+
+/* ---------- Poster designer (draws a 1080×1350 image) ---------- */
+const POSTERS = {
+  royal:   { a:"#2F63FF", b:"#7B3CF2", ink:"#FFFFFF", sub:"rgba(255,255,255,.85)", ring:"rgba(255,255,255,.10)" },
+  midnight:{ a:"#0A0D22", b:"#22308A", ink:"#FFFFFF", sub:"#B9C2FF", ring:"rgba(155,108,255,.20)" },
+  sunrise: { a:"#FF7A59", b:"#7B3CF2", ink:"#FFFFFF", sub:"rgba(255,255,255,.88)", ring:"rgba(255,255,255,.12)" },
+  clean:   { a:"#FFFFFF", b:"#E6E9FF", ink:"#131838", sub:"#4A5290", ring:"rgba(42,91,255,.10)" }
+};
+$("#swatches").innerHTML = Object.entries(POSTERS).map(([k,p]) => `<button type="button" class="swatch" data-v="${k}" aria-label="${k}" style="background:linear-gradient(135deg,${p.a},${p.b})"></button>`).join("");
+$("#swatches").addEventListener("click", e => { const b = e.target.closest(".swatch"); if(b){ state.poster = b.dataset.v; drawPoster(); } });
+["psHead","psSub","psContact"].forEach(id => $("#"+id).addEventListener("input", e => { e.target.dataset.touched = "1"; drawPosterSoon(); }));
+
+const posterCanvas = document.createElement("canvas"); posterCanvas.width = 1080; posterCanvas.height = 1350;
+let drawTimer;
+function drawPosterSoon(){ clearTimeout(drawTimer); drawTimer = setTimeout(drawPoster, 120); }
+const isUrdu = s => /[؀-ۿ]/.test(s);
+
+function wrapLines(ctx, text, maxW){
+  const words = text.split(/\s+/).filter(Boolean), lines = []; let line = "";
+  for(const w of words){ const test = line ? line + " " + w : w; if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test; }
+  if(line) lines.push(line); return lines;
+}
+async function drawPoster(){
+  $$(".swatch").forEach(s => s.classList.toggle("on", s.dataset.v === state.poster));
+  const p = POSTERS[state.poster], c = posterCanvas, ctx = c.getContext("2d"), W = c.width, H = c.height;
+  const head = $("#psHead").value.trim() || t("posterHeadDefault");
+  const sub = $("#psSub").value.trim();
+  const contact = $("#psContact").value.trim();
+  try{ await Promise.all([document.fonts.load('700 80px "Noto Nastaliq Urdu"'), document.fonts.load('800 80px "Sora"'), document.fonts.load('500 40px "Inter"')]); }catch(e){}
+
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, p.a); g.addColorStop(1, p.b);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = p.ring; ctx.lineWidth = 90;
+  ctx.beginPath(); ctx.arc(W - 80, 160, 300, 0, Math.PI*2); ctx.stroke();
+  ctx.lineWidth = 40; ctx.beginPath(); ctx.arc(120, H - 220, 200, 0, Math.PI*2); ctx.stroke();
+
+  // brand chip
+  drawLogo(ctx, 80, 80, 84);
+  ctx.fillStyle = p.ink; ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.font = '700 38px "Sora", sans-serif'; ctx.fillText("Gondal Zenvora AI", 184, 122);
+
+  // headline
+  const ur = isUrdu(head);
+  ctx.direction = ur ? "rtl" : "ltr"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  let size = ur ? 104 : 112; const font = s => ur ? `700 ${s}px "Noto Nastaliq Urdu", serif` : `800 ${s}px "Sora", sans-serif`;
+  ctx.font = font(size); let lines = wrapLines(ctx, head, W - 180);
+  while(lines.length > 3 && size > 60){ size -= 8; ctx.font = font(size); lines = wrapLines(ctx, head, W - 180); }
+  const lh = ur ? size * 1.9 : size * 1.12;
+  let subLines = [], subSize = 46, subLh = 0;
+  const subUr = isUrdu(sub);
+  if(sub){ ctx.font = subUr ? `400 ${subSize}px "Noto Nastaliq Urdu", serif` : `500 ${subSize}px "Inter", sans-serif`; subLines = wrapLines(ctx, sub, W - 220); subLh = subUr ? subSize * 2 : subSize * 1.4; }
+  const blockH = lines.length * lh + (sub ? 50 + subLines.length * subLh : 0);
+  let y = H/2 - blockH/2 + (ur ? lh*0.7 : size*0.85) - 20;
+  ctx.fillStyle = p.ink; ctx.font = font(size);
+  lines.forEach(l => { ctx.fillText(l, W/2, y); y += lh; });
+  if(sub){
+    y += 30 - (ur ? lh*0.3 : 0);
+    ctx.direction = subUr ? "rtl" : "ltr"; ctx.fillStyle = p.sub;
+    ctx.font = subUr ? `400 ${subSize}px "Noto Nastaliq Urdu", serif` : `500 ${subSize}px "Inter", sans-serif`;
+    subLines.forEach(l => { ctx.fillText(l, W/2, y); y += subLh; });
+  }
+  // footer
+  ctx.fillStyle = p.sub; ctx.globalAlpha = .9;
+  ctx.fillRect(W/2 - 60, H - 210, 120, 6); ctx.globalAlpha = 1;
+  if(contact){ ctx.direction = isUrdu(contact) ? "rtl" : "ltr"; ctx.fillStyle = p.ink; ctx.font = isUrdu(contact) ? '600 40px "Noto Nastaliq Urdu", serif' : '600 40px "Inter", sans-serif'; ctx.fillText(contact, W/2, H - 130); }
+  ctx.direction = "ltr"; ctx.fillStyle = p.sub; ctx.font = '500 30px "Inter", sans-serif';
+  ctx.fillText(TEXT.en.tagline, W/2, H - 70);
+
+  $("#posterImg").src = c.toDataURL("image/png");
+}
+function drawLogo(ctx, x, y, s){
+  const k = s/64; ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  const g = ctx.createLinearGradient(0,0,64,64); g.addColorStop(0,"#2F63FF"); g.addColorStop(1,"#7B3CF2");
+  ctx.fillStyle = g; roundRect(ctx, 0, 0, 64, 64, 17); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 5.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(20.5,21.5); ctx.lineTo(43,21.5); ctx.lineTo(21,42.5); ctx.lineTo(43.5,42.5); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(47.5,16.5,3.6,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function roundRect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+$("#psDownload").addEventListener("click", () => {
+  try{
+    const a = document.createElement("a");
+    a.href = posterCanvas.toDataURL("image/png"); a.download = "gondal-zenvora-poster.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast(window.self !== window.top ? t("tPosterFail") : t("tPoster"), window.self !== window.top ? "" : "ok");
+  }catch(e){ toast(t("tPosterFail")); }
+});
+
+/* ---------- Settings: AI connection ---------- */
+function loadAiForm(){
+  $("#aiMock").checked = state.ai.mode !== "gemini";
+  $("#aiGemini").checked = state.ai.mode === "gemini";
+  $("#apiKey").value = state.ai.key || "";
+  $("#apiModel").value = state.ai.model || "gemini-2.5-flash";
+}
+$("#aiForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const mode = $("#aiGemini").checked ? "gemini" : "mock";
+  const key = $("#apiKey").value.trim();
+  if(mode === "gemini" && !key){ toast(t("tNeedKey"), "err"); $("#apiKey").focus(); return; }
+  state.ai = { mode, key, model: $("#apiModel").value.trim() || "gemini-2.5-flash" };
+  store.set("ai", state.ai); renderMode(); toast(t("tSaved"), "ok");
+});
+
+/* ---------- Login ---------- */
+function enterApp(){
+  $("#login").hidden = true; $("#app").hidden = false;
+  renderGreeting(); go("home");
+}
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#inName").value.trim(), email = $("#inEmail").value.trim(), pass = $("#inPass").value;
+  if(!name || !/^\S+@\S+\.\S+$/.test(email) || pass.length < 6){ toast(t("tLoginErr"), "err"); return; }
+  state.user = { name, email }; store.set("user", state.user);
+  enterApp(); toast(t("tWelcome", { name }), "ok");
+});
+$("#guestBtn").addEventListener("click", () => { state.user = { name:"", email:"", guest:true }; store.set("user", state.user); enterApp(); });
+$("#logoutBtn").addEventListener("click", () => {
+  state.user = null; store.del("user");
+  $("#app").hidden = true; $("#login").hidden = false; toast(t("tLoggedOut"));
+});
+
+/* ---------- Start ---------- */
+function start(){
+  applyTheme();
+  state.chat = [{ auto:true, text: t("chatWelcome") }];
+  applyLang(); loadAiForm(); renderChat();
+  if(state.user) enterApp(); else $("#login").hidden = false;
+  const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => { $("#splash").classList.add("out"); setTimeout(() => $("#splash").hidden = true, 500); }, quick ? 200 : 1500);
+}
+start();
+</script>
+
+</body>
+</html>
