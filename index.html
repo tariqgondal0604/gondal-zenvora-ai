@@ -742,7 +742,11 @@ async function ask(task, data, lang){
     catch(err){ console.warn(err); toast(t("tAiErr"), "err"); }
   } else if(serverState !== false){
     try{ const out = await callServer(buildPrompt(task, data, lang)); serverState = true; renderMode(); return out; }
-    catch(err){ if(serverState !== true) serverState = false; renderMode(); }
+    catch(err){
+      if(err.status === 404 || err.kind === "network"){ if(serverState !== true) serverState = false; } /* no AI server here (for example GitHub Pages) */
+      else toast("AI server: " + err.message, "err"); /* real problem: show the reason */
+      renderMode();
+    }
   }
   await sleep(650 + Math.random()*500);
   return MOCK[task](data, lang);
@@ -767,10 +771,11 @@ function buildPrompt(task, d, lang){
 
 let serverState = null; /* null = not tried, true = server AI works, false = not available */
 async function callServer(prompt){
-  const res = await fetch(SERVER_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ prompt }) });
-  if(!res.ok) throw new Error("Server " + res.status);
-  const json = await res.json();
-  if(!json.text) throw new Error("Empty");
+  let res;
+  try{ res = await fetch(SERVER_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ prompt }) }); }
+  catch(e){ const er = new Error("network"); er.kind = "network"; throw er; }
+  let json = {}; try{ json = await res.json(); }catch(e){}
+  if(!res.ok || !json.text){ const er = new Error((json && (json.detail || json.error)) || ("HTTP " + res.status)); er.status = res.status; throw er; }
   return json.text;
 }
 async function callGemini(prompt){
